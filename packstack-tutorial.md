@@ -1,0 +1,2 @@
+# Setting up local OpenStack environemt
+This is a quick tutorial for setting up OpenStack environment on your development machince. We will be using [Packstack](https://wiki.openstack.org/wiki/Packstack) tool which is able to setup ALL the OpenStack components (as opposed to DevStack that is unable to setup Newtron and some other components).
