@@ -126,6 +126,8 @@ Then go to Project->Access & Security->Floating IPs and allocate a new IP. Assoc
 - ssh cirros@{floating-ip} from the `CentosVM`
 - ssh cirros@{floating-ip} from any PC that is connected to your home router
 
+You are ready to [[run OSv unikernel | unik-with-openstack]] on your brand new OpenStack.
+
 ## References
 This tutorial was written based on:
 - https://www.rdoproject.org/install/quickstart/
