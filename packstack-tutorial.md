@@ -112,5 +112,25 @@ neutron router-interface-add router1 private_subnet
 ```
 Viola! OpenStack Mitaka is now up-and-running and able to run instances that are accessible from anywhere inside your local network.
 
+### Test
+Upload a test image:
+```
+source keystonerc_admin
+curl http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img | glance image-create --name='cirros image' --visibility=public --container-format=bare --disk-format=qcow2
+```
+Then visit Horizon dashboard at http://{centos-ip}/dashboard and login with internal/pass. Launch a new instance from cirros image. Pick "private_network" in Networks section. The instance should go to Power State "Running".
+
+You need to modify your default security group before you can access the instance. Add the ICMP rule (for ping, 8/8) and SSH rule.
+
+Then go to Project->Access & Security->Floating IPs and allocate a new IP. Associate it with your instance. If everything is OK, you should be able to:
+- ssh cirros@{floating-ip} from the `CentosVM`
+- ssh cirros@{floating-ip} from any PC that is connected to your home router
+
+## References
+This tutorial was written based on:
+- https://www.rdoproject.org/install/quickstart/
+- https://www.rdoproject.org/networking/neutron-with-existing-external-network/
+- https://cunninghamshane.com/my-all-in-one-openstack-deployment-at-home/
+
 
 
