@@ -19,6 +19,9 @@ Following this tutorial you will end up with Virtualbox VM that:
 6. Test
 
 ### Create Virtualbox VM with CentOS guest
+We will not go into details here. 
+Use Virtualbox GUI to create new VM. Use "Linux" type and "Red Hat (64-bit)" version, 100GB vdi HDD and install CentOS 7 on it (core packages are enough).
 
+NETWORKING: let VM have one "Bridged Adapter". It is important that you set it's **Promiscouous Mode** to "Allow All" in order to be able to access OpenStack instances from outside the CentOS VM.
 
 
