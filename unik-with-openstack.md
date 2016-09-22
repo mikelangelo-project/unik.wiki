@@ -36,3 +36,7 @@ providers:
     - name: packstack-mitaka      
 ```
 and then `source` your OpenStack RC credentials in a terminal where you run UniK daemon.
+
+### Download Java application
+Download Java source files here
+
