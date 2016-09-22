@@ -33,6 +33,25 @@ NETWORKING: let VM have one "Bridged Adapter". It is important that you set it's
 This VM is what we refer to as `CentosVM` and it's IP is what we refer to as `{centos-ip}`. Make sure that IP will persist. In our case it was done by adding a static MAC-to-IP mapping to the DHCP server (using router's GUI).
 
 ### Install packstack
-
+Add following entries to the /etc/environment:
+```
+LANG=en_US.utf-8
+LC_ALL=en_US.utf-8
+```
+Disable NetworkManager:
+```
+sudo systemctl disable firewalld
+sudo systemctl stop firewalld
+sudo systemctl disable NetworkManager
+sudo systemctl stop NetworkManager
+sudo systemctl enable network
+sudo systemctl start network
+```
+Install packstack:
+```
+sudo yum install -y centos-release-openstack-mitaka
+sudo yum update -y
+sudo yum install -y openstack-packstack
+```
 
 
