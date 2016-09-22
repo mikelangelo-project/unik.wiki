@@ -30,4 +30,9 @@ Use Virtualbox GUI to create new VM. Use "Linux" type and "Red Hat (64-bit)" ver
 
 NETWORKING: let VM have one "Bridged Adapter". It is important that you set it's **Promiscouous Mode** to "Allow All" in order to be able to access OpenStack instances from outside the CentOS VM.
 
+This VM is what we refer to as `CentosVM` and it's IP is what we refer to as `{centos-ip}`. Make sure that IP will persist. In our case it was done by adding a static MAC-to-IP mapping to the DHCP server (using router's GUI).
+
+### Install packstack
+
+
 
