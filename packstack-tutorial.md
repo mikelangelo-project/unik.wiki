@@ -54,4 +54,37 @@ sudo yum update -y
 sudo yum install -y openstack-packstack
 ```
 
+### Install OpenStack Mitaka using packstack
+This command will take a while (10min or so):
+```
+packstack --allinone --provision-demo=n --os-neutron-ovs-bridge-mappings=extnet:br-ex --os-neutron-ovs-bridge-interfaces=br-ex:eth0 --os-neutron-ml2-type-drivers=vxlan,flat,vlan,local
+```
+If you were running this command via ssh terminal, the session will probably be dropped at some point. Not sure if it's needed, but we've reconnected then and run the command again and the session was not aborted.
+
+Once the installation completes, you will have OpenStack up and running. Go ahead, browse http://`{centos-ip}`/dashboard to be sure everything was ok. You'll find admin password in $HOME/keystonerc_admin file.
+You can stop reading tutorial at this point if you need no networking for your instances.
+
+### Configure br-ex network bridge
+Add a new file /etc/sysconfig/network-scripts/ifcfg-br-ex with the following content:
+```
+DEVICE=br-ex
+DEVICETYPE=ovs
+TYPE=OVSBridge
+BOOTPROTO=static
+IPADDR={centos-ip}
+NETMASK=255.255.255.0
+GATEWAY={centos-gw}
+DNS1={centos-gw}
+ONBOOT=yes
+```
+Replace everything in `{...}` with appropriate values (see Definitions section above).
+You also need to overwrite your main adapter settings. Replace your content of /etc/sysconfig/network-scripts/ifcfg-enp0s3 with:
+```
+DEVICE=enp0s3
+TYPE=OVSPort
+DEVICETYPE=ovs
+OVS_BRIDGE=br-ex
+ONBOOT=yes
+```
+Viola! Reboot `CentosVM` to apply changes.
 
