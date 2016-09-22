@@ -15,7 +15,7 @@ Following this tutorial you will end up with Virtualbox VM that:
 * `{centos-ip}` refers to the static IP of `CentosVM`. In my case it was 192.168.0.26.
 * `{centos-gw}` refers to default gateway of `CentosVM`. This is where your physical router is. In my case it was 192.168.0.1.
 * `{centos-cidr}` refers to your router's CIDR. In my case it was 192.168.0.0/24.
-* `{floating-ip-start}`, `{floating-ip-end}` refers to IP range where OpenStack should assign Floating Ips in. This range needs to be 
+* `{floating-ip-start}`, `{floating-ip-end}` refers to IP range where OpenStack should assign Floating Ips in. This range needs to be within your `{centos-cidr}`, but outside of your router's DHCP range. In my case it was 192.168.0.200,192.168.0.240.
 
 ## Installation Steps
 1. Create Virtualbox VM with CentOS guest
@@ -94,14 +94,15 @@ You need to add appropriate OpenStack models to the database so that you will be
 ```
 source keystonerc_admin
 neutron net-create external_network --provider:network_type flat --provider:physical_network extnet  --router:external
-neutron subnet-create --name public_subnet --enable_dhcp=False --allocation-pool=start=192.168.0.200,end=192.168.0.240 --gateway={centos-gw} external_network {centos-cidr}
+neutron subnet-create --name public_subnet --enable_dhcp=False --allocation-pool=start={floating-ip-start},end={floating-ip-end} --gateway={centos-gw} external_network {centos-cidr}
 ```
-
-
+Create non-admin OpenStack user that will be spinning-out instances:
 ```
-curl http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img | glance image-create --name='cirros image' --visibility=public --container-format=bare --disk-format=qcow2
 openstack project create --enable internal
 openstack user create --project internal --password pass --email bar@corp.com --enable internal
+```
+Go to Horizon dashboard to obtain her openrc.sh (Project->Access & Security->API Access->Download OpenStack RC File v2.0). Create private network using her credentials:
+```
 source internal-openrc.sh
 neutron router-create router1
 neutron router-gateway-set router1 external_network
@@ -109,4 +110,7 @@ neutron net-create private_network
 neutron subnet-create --name private_subnet private_network 10.10.100.0/24
 neutron router-interface-add router1 private_subnet
 ```
+Viola! OpenStack Mitaka is now up-and-running and able to run instances that are accessible from anywhere inside your local network.
+
+
 
