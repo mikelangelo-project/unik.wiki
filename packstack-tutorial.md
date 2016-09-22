@@ -10,7 +10,15 @@ Following this tutorial you will end up with Virtualbox VM that:
 - will have a single network adapter attached (bridged type). VM will be able to access internet thru this adapter and also OpenStack will allocate Floating Ips that will be reachable from your local network thru this adapter. This means that you will be able to ping/ssh to OpenStack instances by their floating IP from any device connected to your physical router.
 - will have OpenStack Mitaka installed and working with all of its components (Horizon will be accessible at http://{centos-vm-ip}/dashboard also from your host system)
 
-## Steps needed
-1) 
+## Installation Steps
+1. Create Virtualbox VM with CentOS guest
+2. Install packstack
+3. Install OpenStack Mitaka using packstack
+4. Configure br-ex network bridge
+5. Create OpenStack networks using neutron
+6. Test
+
+### Create Virtualbox VM with CentOS guest
+
 
 
