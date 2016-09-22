@@ -10,6 +10,12 @@ Following this tutorial you will end up with Virtualbox VM that:
 - will have a single network adapter attached (bridged type). VM will be able to access internet thru this adapter and also OpenStack will allocate Floating Ips that will be reachable from your local network thru this adapter. This means that you will be able to ping/ssh to OpenStack instances by their floating IP from any device connected to your physical router.
 - will have OpenStack Mitaka installed and working with all of its components (Horizon will be accessible at http://{centos-vm-ip}/dashboard also from your host system)
 
+## Definitions
+* `CentosVM` refers to Virtualbox VM with CentOS 7 operating system where the OpenStack is installed.
+* `{centos-ip}` refers to the static IP of `CentosVM`. In my case it was 192.168.0.26.
+* `{centos-gw}` refers to default gateway of `CentosVM`. This is where your physical router is. In my case it was 192.168.0.1.
+* `{centos-cidr}` refers to your router's CIDR. In my case it was 192.168.0.0/24.
+
 ## Installation Steps
 1. Create Virtualbox VM with CentOS guest
 2. Install packstack
