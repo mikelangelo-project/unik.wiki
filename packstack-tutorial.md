@@ -13,4 +13,7 @@ Following this tutorial you will end up with Virtualbox VM that:
 Note that it will **not** be possible:
 - to access OpenStack instances from outside of the Virtualbox CentOS VM. But it will be possible to access all OpenStack services from outside.
 
+## Steps seeded
+1) 
+
 
