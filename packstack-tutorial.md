@@ -134,5 +134,7 @@ This tutorial was written based on:
 - https://www.rdoproject.org/networking/neutron-with-existing-external-network/
 - https://cunninghamshane.com/my-all-in-one-openstack-deployment-at-home/
 
+barney (permissions test)
+
 
 
